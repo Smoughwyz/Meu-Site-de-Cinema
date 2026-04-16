@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contato — CineVault</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- CABEÇALHO -->
+  <header>
+    <a href="index.html" class="logo">Cine<span>Vault</span></a>
+    <nav>
+      <a href="index.html">Filmes</a>
+      <a href="contato.html" class="ativo">Contato</a>
+    </nav>
+  </header>
+
+  <!-- SEÇÃO DE CONTATO -->
+  <section class="hero-contato">
+    <div class="contato-container">
+
+      <!-- Lado esquerdo: informações -->
+      <div class="contato-info">
+        <p class="numero-secao" style="margin-bottom:16px;">✦ Fale comigo</p>
+        <h1>Vamos falar<br/>sobre <em>cinema?</em></h1>
+        <p>
+          Tem uma recomendação de filme, quer discutir sobre uma cena icônica
+          ou só quer bater um papo sobre a sétima arte? Me manda uma mensagem!
+        </p>
+
+        <div class="contato-detalhe">
+          <div class="contato-detalhe-item">
+            <div class="icone">📧</div>
+            <span>cinevault@email.com</span>
+          </div>
+          <div class="contato-detalhe-item">
+            <div class="icone">📍</div>
+            <span>Brasil</span>
+          </div>
+          <div class="contato-detalhe-item">
+            <div class="icone">🎬</div>
+            <span>Apaixonado por cinema desde sempre</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lado direito: formulário -->
+      <div class="formulario-card">
+        <h2>Envie sua mensagem</h2>
+
+        <div class="campo-grupo">
+          <label for="nome">Nome completo</label>
+          <input
+            type="text"
+            id="nome"
+            name="nome"
+            placeholder="Seu nome aqui"
+            required
+          />
+        </div>
+
+        <div class="campo-grupo">
+          <label for="email">E-mail</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="seu@email.com"
+            required
+          />
+        </div>
+
+        <div class="campo-grupo">
+          <label for="mensagem">Mensagem</label>
+          <textarea
+            id="mensagem"
+            name="mensagem"
+            placeholder="Qual filme você recomendaria para mim? Ou tem alguma dúvida?"
+            required
+          ></textarea>
+        </div>
+
+        <button class="btn-enviar" onclick="enviarFormulario()">
+          <span>Enviar mensagem</span>
+        </button>
+
+        <!-- Mensagem de sucesso (aparece após envio) -->
+        <div class="mensagem-sucesso" id="mensagemSucesso">
+          <p>✦ Mensagem enviada com sucesso! Em breve entrarei em contato. ✦</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <div class="footer-logo">CineVault</div>
+    <p class="footer-texto">© 2025 · Feito com paixão pelo cinema</p>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // Função mágica: validar e enviar formulário
+    function enviarFormulario() {
+      const nome = document.getElementById('nome').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const mensagem = document.getElementById('mensagem').value.trim();
+      const caixaSucesso = document.getElementById('mensagemSucesso');
+
+      // Verificar se todos os campos estão preenchidos
+      if (nome === '' || email === '' || mensagem === '') {
+        alert('⚠️ Por favor, preencha todos os campos antes de enviar!');
+        return;
+      }
+
+      // Verificar formato básico do e-mail
+      if (!email.includes('@') || !email.includes('.')) {
+        alert('⚠️ Por favor, insira um e-mail válido!');
+        return;
+      }
+
+      // Mostrar mensagem de sucesso com animação
+      caixaSucesso.classList.add('visivel');
+
+      // Limpar os campos do formulário
+      document.getElementById('nome').value = '';
+      document.getElementById('email').value = '';
+      document.getElementById('mensagem').value = '';
+
+      // Esconder a mensagem de sucesso após 5 segundos
+      setTimeout(() => {
+        caixaSucesso.classList.remove('visivel');
+      }, 5000);
+    }
+
+    // Função mágica: efeito de digitar no placeholder
+    function efetitoDigitar() {
+      const campos = document.querySelectorAll('input, textarea');
+
+      campos.forEach((campo) => {
+        campo.addEventListener('focus', function () {
+          this.style.boxShadow = '0 0 20px rgba(212, 175, 55, 0.1)';
+        });
+
+        campo.addEventListener('blur', function () {
+          this.style.boxShadow = 'none';
+        });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      efetitoDigitar();
+    });
+  </script>
+
+</body>
+</html>
